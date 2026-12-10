@@ -1,0 +1,16 @@
+project(BasASM64
+    VERSION 1.0
+)
+
+add_source(Loader
+    DIALECT BASIC V2
+    FILES
+        00_Loader.bas
+)
+
+add_executable(BasASM64
+    OUTPUT BasASM64.prg
+    SOURCES 
+        Loader
+)
+
