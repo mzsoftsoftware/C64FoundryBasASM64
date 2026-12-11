@@ -1,16 +1,29 @@
-project(BasASM64
-    VERSION 1.0
+project("BasASM64"
+    VERSION "1.0"
+    SOURCE_DIR Sources
+    BUILD_DIR Build
 )
 
 add_source(Loader
     DIALECT BASIC V2
     FILES
-        00_Loader.bas
+        "00_Loader.bas"
+        "00_Tools.bas"
 )
-
+add_source(Main
+    DIALECT BASIC HARE
+    DIR Main
+    FILES
+        00_Main.bas
+        10_Game.bas
+)
 add_executable(BasASM64
-    OUTPUT BasASM64.prg
-    SOURCES 
+    OUTPUT "BasASM64.prg"
+    SOURCES
         Loader
 )
-
+add_disk(ProgramDisk
+    OUTPUT ProgramDisk.d64
+    EXECUTABLES
+        BasASM64
+)
