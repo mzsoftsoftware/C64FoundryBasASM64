@@ -7,4 +7,4 @@
 6 fr=fre(0)-65536*(fre(0)<0):print "fre="fr
 7 ti$="000000":a=usr(9)
 8 e=ti:print "it took : "e:end
-9 gosub63510:return
+9 rem HARE : gosub63510:return

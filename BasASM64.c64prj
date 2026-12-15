@@ -9,26 +9,69 @@ source(Loader
     DIALECT BASIC V2
     FILES
         "00_Loader.bas"
-        "00_Tools.bas"
 )
-source(Main
-    DIALECT BASIC HARE
-    DIR Main
+
+source(TokenizerLoader
+    DIALECT BASIC V2
     FILES
-        00_Main.bas
-        10_Game.bas
+        "99_TokenizerLoader.bas"
 )
+source(TokenizerHare
+    DIALECT BASIC HARE
+    FILES
+        "99_TokenizerHare.bas"
+)
+source(TokenizerData
+    DIALECT BASIC V2
+    FILES
+        "99_TokenizerData.bas"
+)
+
+#source(Main
+#    DIALECT BASIC HARE
+#    DIR Main
+#    FILES
+#        00_Main.bas
+#        10_Game.bas
+#)
+
 executable(BasASM64
     OUTPUT "BasASM64.prg"
+    REMOVE_REM
     SOURCES
         Loader
+)
+executable(TokenData
+    OUTPUT "a64-token.prg"
+    REMOVE_REM
+    REPLACEMENT_FILES
+        Replacements/Memory.c64rpl
+    SOURCES
+        TokenizerLoader
+        TokenizerHare
+        TokenizerData
 )
 disk(ProgramDisk
     OUTPUT ProgramDisk.d64
     EXECUTABLES
         BasASM64
+        TokenData
+)
+disk(ToolsDisk
+    OUTPUT Tools.d64
+    FILES
+        Tools/hare-c64.prg
 )
 run(Start
-    LOAD_PRG "BasASM64.prg"
+    RESET SOFT
+    LOAD_PRG BasASM64
+    LOAD_DISK 8 ProgramDisk
+    LOAD_DISK 9 ToolsDisk
 )
 
+run(BuildToken
+    RESET SOFT
+    LOAD_PRG TokenData
+    LOAD_DISK 8 ProgramDisk
+    LOAD_DISK 9 ToolsDisk
+)

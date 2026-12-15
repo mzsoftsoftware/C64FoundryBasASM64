@@ -1,0 +1,6 @@
+// Memory addresses
+§MemTokenizerBegin§ = 49152
+§MemTokenizerEnd§ = 49408
+#MainLoop# = 1000
+#Initialize# = 5000
+
