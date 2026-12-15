@@ -74,4 +74,5 @@ run(BuildToken
     LOAD_PRG TokenData
     LOAD_DISK 8 ProgramDisk
     LOAD_DISK 9 ToolsDisk
+    RUN
 )

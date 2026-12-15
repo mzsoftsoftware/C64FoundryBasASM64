@@ -1,6 +1,47 @@
 // Memory addresses
-§MemTokenizerBegin§ = 49152
-§MemTokenizerEnd§ = 49408
-#MainLoop# = 1000
-#Initialize# = 5000
+
+// Zero Page
+§ZeroBegin§         =   820
+§ZeroBuffer§        =   820
+§ZeroFileOut§       =   930
+§ZeroFileIn1§       =   948
+§ZeroFileIn2§       =   966
+§ZeroFileIn3§       =   984
+§ZeroFileIn4§       =   1002
+§ZeroFileTemp§      =   1020
+§ZeroEnd§           =   1023
+
+// Memory
+§MemBegin§          =   38656
+§MemSymbolBegin§    =   38656
+§MemSymbolCount§    =   38656
+§MemSymbolData§     =   38657
+§MemJumpBegin§      =   39816
+§MemProjBegin§      =   39864
+§MemProjOrigin§     =   39864
+§MemProjOffset§     =   39866
+§MemProjPass§       =   39868
+§MemProjRepeat§     =   39869
+§MemProjFinished§   =   39879
+§MemGeoramBegin§    =   39880
+§MemGeoramWin§      =   39880
+§MemGeoramPage§     =   39881
+§MemGeoramBlock§    =   39882
+§MemGeoramUsed§     =   39883
+§MemGeoramTmpWin§   =   39885
+§MemGeoramTmpPage§  =   39886
+§MemGeoramTmpBlock§ =   39887
+§MemGeoramEnd§      =   39887
+§MemInfixBegin§     =   39888
+§MemInfixOutput§    =   39888
+§MemInfixExpr§      =   39889
+§MemInfixStack§     =   39935
+§MemInfixEnd§       =   39935
+§MemTokenizerBegin§ =   39936
+§MemTokenizerEnd§   =   40959
+§MemEnd§            =   40959
+
+
+// #MainLoop# = 1000
+// ´#Initialize# = 5000
 
