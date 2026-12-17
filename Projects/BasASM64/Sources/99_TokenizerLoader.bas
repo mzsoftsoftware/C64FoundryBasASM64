@@ -1,16 +1,17 @@
-0 rem load hare basic
+0 §BasCtrlRunning§:rem load hare basic
 1 if a=0 and peek(793)<>192 then a=1:load "hare-c64",9,1
 2 if peek(793)<>192 then sys 49152
-4 rem free up 2k of memory
-5 clr:poke 56,151:clr:rem (peek(56)-8)
-6 ti$="000000"
-7 a=usr(200):goto 10
+5 §LoaderMemoryFree§:rem free up memory
+6 fr=fre(0)-65536*(fre(0)<0):print "fre="fr
+7 ti$="000000":a=usr(200)
+8 gosub 10
+9 §BasCtrlDone§:end
 
 10 :
 11 rem ****************************
 12 rem * save()
 19 rem ****************************
-20 ba=§MemTokenizerBegin§:restore
+20 ba=#MemTokenizerBegin#:restore
 21 rem *** 6502
 22 read iz%:poke ba,iz%:ba=ba+1
 23 for i=1 to iz%
@@ -42,5 +43,5 @@
 59 next i
 70 rem *** debug
 71 print "End = ";ba
-72 a=usr(300):end
+72 a=usr(300):return
 

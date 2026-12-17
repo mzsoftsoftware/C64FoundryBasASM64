@@ -1,0 +1,55 @@
+
+// ============================================================
+// C64FoundryProjects - Common Memory Layout
+// File: Memory.c64rpl
+//
+// Shared memory definitions for BasASM64 and BasCP64
+// ============================================================
+// Reserve 5 pages of memory from 0x9B00 to 0x9FFF
+§LoaderMemoryFree§ = poke 56,(peek(56)-5): rem 5*256 = 1280 bytes reserved
+
+// ------------------------------------------------------------
+// Sub-Zero Memory : $02A7 - $02FF, 89 bytes
+//
+// Temporary memory only.
+// May be overwritten by any subroutine.
+// Contents must never be relied upon.
+// ------------------------------------------------------------
+#MemSubZeroBegin# = 679
+#MemSubZeroEnd#   = 767
+#MemSubZeroSize#  = 89
+
+
+// ------------------------------------------------------------
+// Zero Page / Shared Working Memory : $0334 - $03A0 , 109 bytes
+//
+// Line Buffer and Tokenizer administration.
+// $0334 - $0374 : Line Buffer (65 bytes)
+// $0375 - $0376 : Line Buffer begin/end
+// $0377         : Token count
+// $0378         : Current token
+// $0379 - $03A0 : Token start/end indexes (40 bytes)
+// ------------------------------------------------------------
+#MemZeroBegin# = 820
+#MemZeroEnd#   = 928
+#MemZeroSize#  = 109
+
+// ------------------------------------------------------------
+// Shared Reserved Memory : $9B00 - $9BFF , 256 bytes
+//
+// Reserved for common memory administration.
+// Detailed allocation is not yet defined.
+// ------------------------------------------------------------
+#MemReservedBegin# = 39680
+#MemReservedEnd# = 39935
+#MemReservedSize# = 256
+
+// ------------------------------------------------------------
+// Tokenizer Data : $9C00 - $9FFF , 1,024 bytes
+//
+// Fixed memory location for tokenizer tables.
+// ------------------------------------------------------------
+#MemTokenizerBegin# = 39936
+#MemTokenizerEnd#   = 40959
+#MemTokenizerSize#  = 1024
+

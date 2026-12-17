@@ -1,0 +1,9 @@
+// Control pokes
+// set RUNNING
+§BasCtrlRunning§ = poke 57106,1
+§BasCtrlDone§    = poke 57106,2
+§BasCtrlError§   = poke 57106,3
+
+§HareCtrlRunning§ = poke 57106,1
+§HareCtrlDone§    = poke 57106,2
+§HareCtrlError§   = poke 57106,3

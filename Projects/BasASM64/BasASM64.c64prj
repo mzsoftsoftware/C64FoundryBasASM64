@@ -1,16 +1,9 @@
 project(`BasASM64`
     VERSION `1.0`
-    SOURCE_DIR Sources
-    BUILD_DIR Build
-    DEFAULT_RUN Start
+    SOURCE_DIR `Sources`
+    BUILD_DIR `Build`
+    DEFAULT_RUN BasASM64Run
 )
-
-source(Loader
-    DIALECT BASIC V2
-    FILES
-        `00_Loader.bas`
-)
-
 source(TokenizerLoader
     DIALECT BASIC V2
     FILES
@@ -26,55 +19,70 @@ source(TokenizerData
     FILES
         `99_TokenizerData.bas`
 )
-
-#source(Main
-#    DIALECT BASIC HARE
-#    DIR Main
-#    FILES
-#        00_Main.bas
-#        10_Game.bas
-#)
-
-executable(BasASM64
-    OUTPUT `basasm.prg`
-    REMOVE_REM
-    SOURCES
-        Loader
-)
-executable(TokenData
+executable(TokenizerDataExe
     OUTPUT `a64-token.prg`
     REMOVE_REM
     REPLACEMENT_FILES
-        Replacements/Memory.c64rpl
+        `../../Shared/Replacements/Memory.c64rpl`
+        `../../Shared/Replacements/Control.c64rpl`
     SOURCES
         TokenizerLoader
         TokenizerHare
         TokenizerData
 )
+source(Loader
+    DIALECT BASIC V2
+    DIR `../../../`
+    FILES
+        `Shared/Sources/00_Loader.bas`
+)
+source(Main
+    DIALECT BASIC HARE
+    FILES
+        `63_Main.bas`
+)
+executable(BasASM64
+    OUTPUT `basasm.prg`
+    REMOVE_REM
+    REPLACEMENT_FILES
+        `../../Shared/Replacements/Memory.c64rpl`
+        `../../Shared/Replacements/Control.c64rpl`
+        `Replacements/PrgCalls.c64rpl`
+    SOURCES
+        Loader
+)
 disk(ProgramDisk
-    OUTPUT ProgramDisk.d64
+    OUTPUT `ProgramDisk.d64`
     EXECUTABLES
         BasASM64
-        TokenData
+        TokenizerDataExe
 )
 disk(ToolsDisk
-    OUTPUT Tools.d64
+    OUTPUT `Tools.d64`
     FILES
-        Tools/hare-c64.prg
+        `../../Shared/Tools/hare-c64.prg`
 )
-run(Start
+run(BasASM64Run
     RESET SOFT
+    LOAD_DISK 8 ProgramDisk
+    LOAD_DISK 9 ToolsDisk
     LOAD_PRG BasASM64
-    LOAD_DISK 8 ProgramDisk
-    LOAD_DISK 9 ToolsDisk
+    WAIT FOR READY TIMEOUT 3
+    TYPE `RUN` ENTER
+    WAIT FOR RUNNING TIMEOUT 5
+    WAIT FOR DONE TIMEOUT 180
 )
-
-run(BuildTokenData
+run(TokenizerDataRun
     RESET SOFT
-    LOAD_PRG TokenData
     LOAD_DISK 8 ProgramDisk
     LOAD_DISK 9 ToolsDisk
-    RUN
+    LOAD_PRG TokenizerDataExe
+    TYPE `RUN` ENTER
+    WAIT FOR RUNNING TIMEOUT 10
+    EMULATOR SPEED WARP
+    WAIT FOR DONE TIMEOUT 180
+    EMULATOR SPEED NORMAL
     EJECT 8
-    EXTRACT_DISK ProgramDisk `mmm.seq` `DestDir`
+    EXTRACT_DISK ProgramDisk `a64-mnem.seq` `Helpers`
+    EMULATOR PAUSE
 )
